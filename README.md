@@ -67,7 +67,7 @@ Smart-Irrigation/
 If the project is stored in Git, clone it:
 
 ```bash
-git clone <your-repository-url>
+git clone <https://github.com/krupeshparmar2410/water-irrigation.git>
 cd Smart-Irrigation
 ```
 
