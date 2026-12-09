@@ -1,0 +1,18 @@
+# Core data handling
+numpy
+pandas
+
+# Data visualization
+matplotlib
+seaborn
+
+# Machine learning and model persistence
+scikit-learn
+joblib
+
+# Interactive dashboard
+streamlit
+
+# Jupyter notebooks
+notebook
+ipykernel
