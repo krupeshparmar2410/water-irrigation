@@ -23,8 +23,11 @@ model, scalar, feature = load_model()
 df = load_data()                       
 
 label_encoders = joblib.load(r"D:\BrainyBeam\Smart water\models\label_encoder.pkl")
-onehot_columns = joblib.load(r"D:\BrainyBeam\Smart water\models\onehot_encoding.pkl")
 
+onehot_columns = [
+    c for c in feature
+    if c.startswith("Crop_Type_") or c.startswith("Crop_Growth_Stage_")
+]
 with st.sidebar:
     st.title("Smart Irrigation & Water Optimization App")
     st.write("---")
@@ -160,9 +163,8 @@ elif page == "prediction":
 
         input_values['Temperature_C'] = st.slider('Temperature ', min_value=12.0, max_value=42.0, value=27.0)
         input_values['Wind_Speed_kmh'] = st.slider('Wind Speed (km/h)', min_value=0.5, max_value=20.0, value=10.0)
-        mulch = st.selectbox("Mulching Used",label_encoders["Mulching_Used"].classes_)
+        mulch = st.selectbox("Mulching Used", label_encoders["Mulching_Used"].classes_)
         input_values["Mulching_Used"] = label_encoders["Mulching_Used"].transform([mulch])[0]
-
     
     for c in onehot_columns:
         input_values[c] = 0
@@ -177,8 +179,6 @@ elif page == "prediction":
         input_data = input_data[feature]
 
         prediction = model.predict(input_data)[0]
-
-        st.write("Raw Prediction:", prediction)
 
         label = label_encoders["Irrigation_Need"].inverse_transform([int(prediction)])[0]
 
